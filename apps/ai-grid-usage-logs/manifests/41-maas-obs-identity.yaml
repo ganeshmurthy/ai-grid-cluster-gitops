@@ -297,7 +297,7 @@ spec:
                           command: ["python3", "/opt/app/proxy.py"]
                           env:
                             - name: OIDC_TOKEN_URL
-                              value: https://keycloak-keycloak.apps.sno-01.maas-lab.example.com/realms/osac/protocol/openid-connect/token
+                              value: https://keycloak-maas-db.apps.sno-01.workerbm1.example.com/realms/osac/protocol/openid-connect/token
                             - name: OIDC_CLIENT_ID
                               valueFrom:
                                 secretKeyRef:

@@ -134,6 +134,14 @@ spec:
                             content_type = self.headers.get("Content-Type")
                             if content_type:
                                 headers["Content-Type"] = content_type
+                            # Forward the body's compression verbatim. The OTel
+                            # collector's OTLP/HTTP exporter gzips the protobuf
+                            # body by default; dropping this header makes the hub
+                            # Loki parse gzip bytes as protobuf and reject every
+                            # write with 400 "proto: illegal wireType 7".
+                            content_encoding = self.headers.get("Content-Encoding")
+                            if content_encoding:
+                                headers["Content-Encoding"] = content_encoding
                             try:
                                 req = Request(upstream, data=body, headers=headers, method=method)
                                 with urlopen(req, timeout=60, context=client_ssl_context()) as resp:
